@@ -1,0 +1,125 @@
+# One Wikipedia article title per line. build_corpus.py follows redirects, dedupes, and reports
+# titles that are missing or too short. Add or remove freely; aim for 150-200 works.
+Symphony No. 3 (Beethoven)
+Symphony No. 5 (Beethoven)
+Symphony No. 6 (Beethoven)
+Symphony No. 7 (Beethoven)
+Symphony No. 9 (Beethoven)
+Moonlight Sonata
+Piano Sonata No. 8 (Beethoven)
+Piano Sonata No. 23 (Beethoven)
+Piano Concerto No. 5 (Beethoven)
+Violin Concerto (Beethoven)
+Für Elise
+Symphony No. 40 (Mozart)
+Symphony No. 41 (Mozart)
+Requiem (Mozart)
+Piano Concerto No. 21 (Mozart)
+Clarinet Concerto (Mozart)
+Eine kleine Nachtmusik
+The Magic Flute
+The Marriage of Figaro
+Brandenburg Concertos
+Mass in B minor (Bach)
+St Matthew Passion
+Goldberg Variations
+The Well-Tempered Clavier
+Toccata and Fugue in D minor, BWV 565
+Cello Suites (Bach)
+Air on the G String
+The Four Seasons (Vivaldi)
+Messiah (Handel)
+Water Music
+Music for the Royal Fireworks
+Symphony No. 94 (Haydn)
+Symphony No. 104 (Haydn)
+The Creation (Haydn)
+Symphony No. 5 (Tchaikovsky)
+Symphony No. 6 (Tchaikovsky)
+Piano Concerto No. 1 (Tchaikovsky)
+Violin Concerto (Tchaikovsky)
+Swan Lake
+The Nutcracker
+1812 Overture
+Symphony No. 1 (Mahler)
+Symphony No. 2 (Mahler)
+Symphony No. 5 (Mahler)
+Symphony No. 9 (Mahler)
+Symphony No. 1 (Brahms)
+Symphony No. 4 (Brahms)
+Violin Concerto (Brahms)
+A German Requiem
+Hungarian Dances
+Piano Concerto No. 2 (Rachmaninoff)
+Piano Concerto No. 3 (Rachmaninoff)
+Rhapsody on a Theme of Paganini
+Symphony No. 2 (Rachmaninoff)
+Prélude à l'après-midi d'un faune
+Clair de lune
+La mer (Debussy)
+Gymnopédies
+Boléro
+Daphnis et Chloé
+Pavane pour une infante défunte
+Piano Concerto in G (Ravel)
+The Rite of Spring
+The Firebird
+Petrushka (ballet)
+Symphony No. 5 (Shostakovich)
+Symphony No. 7 (Shostakovich)
+Peter and the Wolf
+Romeo and Juliet (Prokofiev)
+Symphony No. 5 (Sibelius)
+Finlandia
+Symphony No. 9 (Dvořák)
+Slavonic Dances
+Cello Concerto (Dvořák)
+Má vlast
+The Planets
+The Lark Ascending
+Fantasia on a Theme by Thomas Tallis
+Rhapsody in Blue
+Appalachian Spring
+Adagio for Strings
+Also sprach Zarathustra (Strauss)
+Ein Heldenleben
+Symphonie fantastique
+Nocturnes, Op. 9 (Chopin)
+Ballades (Chopin)
+Piano Sonata No. 2 (Chopin)
+Liebestraum
+Piano Sonata in B minor (Liszt)
+Carnival of the Animals
+Danse macabre (Saint-Saëns)
+Symphony No. 3 (Saint-Saëns)
+Pictures at an Exhibition
+Night on Bald Mountain
+Scheherazade (Rimsky-Korsakov)
+Piano Quintet (Schumann)
+Symphony No. 8 (Schubert)
+Symphony No. 9 (Schubert)
+Piano Quintet (Schubert)
+Winterreise
+String Quartet No. 14 (Schubert)
+Violin Concerto (Mendelssohn)
+A Midsummer Night's Dream (Mendelssohn)
+Symphony No. 4 (Mendelssohn)
+Carmina Burana (Orff)
+Canon in D
+Miserere (Allegri)
+Spem in alium
+Tabula Rasa (Pärt)
+Spiegel im Spiegel
+Music for 18 Musicians
+Metamorphosen (Strauss)
+Four Last Songs
+Quartet for the End of Time
+Concierto de Aranjuez
+Enigma Variations
+Pomp and Circumstance Marches
+Cello Concerto (Elgar)
+Carmen
+La traviata
+Tosca
+Madama Butterfly
+The Barber of Seville
