@@ -6,8 +6,8 @@ from pathlib import Path
 import requests
 
 API = "https://en.wikipedia.org/w/api.php"
-# Wikipedia asks API clients to identify themselves. Put your own contact here.
-HEADERS = {"User-Agent": "cs410-music-search/0.1 (UIUC student project; your-netid@illinois.edu)"}
+# Wikipedia asks API clients to identify themselves; the repo URL serves as contact info.
+HEADERS = {"User-Agent": "cs410-music-search/0.1 (https://github.com/ctian12/music-search)"}
 
 
 def fetch_article(title: str, session: requests.Session) -> tuple[str, str] | None:

@@ -92,7 +92,8 @@ class Dense(Retriever):
         from pathlib import Path
         from sentence_transformers import SentenceTransformer
 
-        self.model = SentenceTransformer(model_name)
+        # CPU is plenty for a small model and avoids crashes in PyTorch's Apple MPS backend.
+        self.model = SentenceTransformer(model_name, device="cpu")
         chunks, owner = [], []
         for i, text in enumerate(doc_texts):
             for c in chunk_words(text):

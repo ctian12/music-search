@@ -48,7 +48,7 @@ Symphony No. 9 (Mahler)
 Symphony No. 1 (Brahms)
 Symphony No. 4 (Brahms)
 Violin Concerto (Brahms)
-A German Requiem
+A German Requiem (Brahms)
 Hungarian Dances
 Piano Concerto No. 2 (Rachmaninoff)
 Piano Concerto No. 3 (Rachmaninoff)
@@ -87,7 +87,7 @@ Symphonie fantastique
 Nocturnes, Op. 9 (Chopin)
 Ballades (Chopin)
 Piano Sonata No. 2 (Chopin)
-Liebestraum
+Liebesträume
 Piano Sonata in B minor (Liszt)
 Carnival of the Animals
 Danse macabre (Saint-Saëns)
@@ -111,7 +111,7 @@ Spem in alium
 Tabula Rasa (Pärt)
 Spiegel im Spiegel
 Music for 18 Musicians
-Metamorphosen (Strauss)
+Metamorphosen
 Four Last Songs
 Quartet for the End of Time
 Concierto de Aranjuez
@@ -123,3 +123,92 @@ La traviata
 Tosca
 Madama Butterfly
 The Barber of Seville
+Symphony No. 1 (Beethoven)
+Symphony No. 4 (Beethoven)
+Piano Sonata No. 14 (Beethoven)
+Missa solemnis (Beethoven)
+Symphony No. 25 (Mozart)
+Don Giovanni
+Piano Concerto No. 20 (Mozart)
+Piano Sonata No. 11 (Mozart)
+Ave verum corpus (Mozart)
+Cantata BWV 140
+Partitas for Keyboard (Bach)
+The Art of Fugue
+Orchestral Suite No. 3 (Bach)
+Dido and Aeneas
+Lascia ch'io pianga
+Symphony No. 45 (Haydn)
+The Seasons (Haydn)
+Symphony No. 4 (Tchaikovsky)
+Sleeping Beauty (Tchaikovsky)
+Romeo and Juliet (Tchaikovsky)
+Symphony No. 7 (Sibelius)
+Violin Concerto (Sibelius)
+The Swan of Tuonela
+Symphony No. 8 (Mahler)
+Symphony No. 4 (Mahler)
+Symphony No. 3 (Brahms)
+Piano Concerto No. 1 (Brahms)
+Clarinet Quintet (Brahms)
+Brahms's Lullaby
+Piano Concerto (Grieg)
+Peer Gynt (Grieg)
+Piano Concerto (Schumann)
+Kinderszenen
+Carnaval (Schumann)
+Dichterliebe
+Piano Sonata No. 21 (Schubert)
+Ave Maria (Schubert)
+Erlkönig
+Trout Quintet
+Symphony in D minor (Franck)
+Requiem (Fauré)
+Pavane (Fauré)
+Piano Concerto No. 2 (Saint-Saëns)
+Suite bergamasque
+La valse
+Piano Concerto for the Left Hand (Ravel)
+String Quartet (Ravel)
+Gaspard de la nuit
+Symphony No. 1 (Shostakovich)
+Piano Concerto No. 2 (Shostakovich)
+String Quartet No. 8 (Shostakovich)
+Piano Concerto No. 3 (Prokofiev)
+Lieutenant Kijé
+Symphony No. 5 (Prokofiev)
+Concerto for Orchestra (Bartók)
+Music for Strings, Percussion and Celesta
+Hungarian Rhapsody No. 2
+La campanella
+Études (Chopin)
+Polonaise in A-flat major, Op. 53
+Fantaisie-Impromptu
+Preludes (Chopin)
+Piano Concerto No. 1 (Chopin)
+Variations on a Theme by Haydn
+Symphony No. 2 (Elgar)
+Symphony No. 5 (Vaughan Williams)
+Serenade to Music
+Peter Grimes
+War Requiem
+Four Sea Interludes
+Symphony No. 3 (Górecki)
+Fratres
+Different Trains
+Einstein on the Beach
+Symphony No. 5 (Bruckner)
+Symphony No. 7 (Bruckner)
+Symphony No. 8 (Bruckner)
+Te Deum (Bruckner)
+Messa da Requiem (Verdi)
+Rigoletto
+Aida
+La bohème
+Nessun dorma
+Der Ring des Nibelungen
+Tristan und Isolde
+Ride of the Valkyries
+Lohengrin
+Cavalleria rusticana
+Pagliacci
