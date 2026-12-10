@@ -60,6 +60,45 @@ and the corpus is embedded; later loads are quick.
 | hybrid+vocab | Reciprocal rank fusion with vocabulary expansion on both |
 | hybrid+rerank | Top 20 of `hybrid` reranked by a cross-encoder (`ms-marco-MiniLM-L-6-v2`) over the first 3 passages of each article |
 
+## How it works
+
+Everything is built from the text of Wikipedia articles about 206 classical works. A query goes through
+the same steps for every system, so the systems can be compared on equal terms.
+
+1. **Corpus** (`corpus.py`, `build_corpus.py`). For each title in `data/seed_titles.txt` it requests the
+   article's plain text from the MediaWiki API, following redirects, dropping duplicates and articles under
+   1,500 characters. Each work is one line of `data/corpus.jsonl` (`id`, `title`, `text`). A work's `id` is
+   its position in the file, and the relevance labels use these ids.
+2. **Text processing** (`text.py`). Lowercase, split into alphanumeric words, drop stopwords and one-letter
+   tokens, then Porter-stem. The lexical systems index each article as its title plus its text.
+3. **Retrievers** (`retrievers.py`). Each one implements `scores(query)` (a score for every work) and
+   `search(query, k)`, so they are interchangeable and can be wrapped or combined.
+   - *BM25* (k1 = 1.2, b = 0.75) and *query likelihood* with Dirichlet smoothing (mu = 1500) over the stemmed tokens.
+   - *Dense* uses the `bge-small-en-v1.5` embedding model. Each article is cut into 200-word passages
+     (50 words of overlap), every passage is embedded once (cached in `data/cache/`), and a work's score is
+     its best-matching passage's cosine similarity to the query.
+   - *Hybrid* is reciprocal rank fusion (k = 60): each work scores the sum of 1 / (60 + rank) over BM25 and dense.
+   - *Reranker* takes the top 20 works of `hybrid` and rescores them with the `ms-marco-MiniLM-L-6-v2`
+     cross-encoder, which reads the query and a passage together. A work's score is its best passage among
+     the first three. Works below the cutoff keep their hybrid order, after the reranked ones.
+4. **Query expansion** (`expand.py`).
+   - *Music vocabulary:* a hand-written dictionary (`MOOD_TERMS`) maps words like "brooding" or "calm" to
+     descriptive terms ("dark", "minor", "somber", ...). Up to 8 are appended to the query. It wraps any retriever.
+   - *Pseudo-relevance feedback:* Rocchio-style, on BM25. Take the top 5 works, pick the 10 terms with the
+     highest tf-idf weight, and append them to the query (the original words count twice).
+5. **Systems** (`systems.py`) builds all of the above once, so `search.py`, `app.py`, `make_pool.py`,
+   `run_eval.py` and `analyze.py` share one setup.
+6. **Evaluation** (`evaluate.py`, `make_pool.py`, `run_eval.py`, `analyze.py`). The top 10 of every system
+   is pooled per query and labeled 0/1/2. Unpooled works count as non-relevant. Metrics are MAP and nDCG@10
+   (graded gains 2^rel - 1), compared with paired t-tests against BM25, Holm correction, and bootstrap
+   confidence intervals over queries.
+7. **Interface** (`app.py`). A Streamlit page over the same systems. It adds the best-matching passage per
+   result (the dense retriever's `best_passage`) and a "More like this" button (`Dense.similar`, which
+   compares the mean passage embedding of each work).
+
+Two implementation notes: models run on CPU, because PyTorch's Apple GPU backend crashed on the test Mac,
+and the cross-encoder runs in float64, because float32 returned NaN scores there.
+
 ## Evaluation
 
 ```
