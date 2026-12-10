@@ -1,7 +1,7 @@
 """Builds all retrieval systems from the corpus so the CLI, pooling and evaluation share one setup."""
 from .corpus import load_corpus
 from .expand import PseudoRelevanceFeedback, VocabExpanded
-from .retrievers import BM25, QueryLikelihood, RRFHybrid
+from .retrievers import BM25, QueryLikelihood, Reranker, RRFHybrid
 from .text import tokenize
 
 CORPUS_PATH = "data/corpus.jsonl"
@@ -29,6 +29,7 @@ def build_systems(corpus_path: str = CORPUS_PATH, use_dense: bool = True):
             systems["dense"] = dense
             systems["hybrid"] = RRFHybrid([bm25, dense])
             systems["hybrid+vocab"] = RRFHybrid([VocabExpanded(bm25), VocabExpanded(dense)])
+            systems["hybrid+rerank"] = Reranker(systems["hybrid"], [d["title"] + ". " + d["text"] for d in docs])
         except ImportError:
             print("sentence-transformers not installed; skipping dense and hybrid systems.")
     return docs, systems

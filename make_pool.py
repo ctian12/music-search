@@ -1,6 +1,8 @@
 """Relevance labeling workflow.
 
-1) python make_pool.py pool          -> data/pool.csv  (top results from every system, label column empty)
+1) python make_pool.py pool          -> data/pool.csv  (top results from every system, label column empty).
+   If pool.csv already exists, existing labels are kept and only new, unlabeled rows are added
+   (for example after adding a system). New rows have an empty label until you fill them in.
 2) Fill the `label` column: 0 = not relevant, 1 = relevant, 2 = highly relevant. Leave nothing blank
    for rows you want counted; anything unlabeled is treated as 0.
 3) python make_pool.py qrels         -> data/qrels.json  (used by run_eval.py)
@@ -8,6 +10,7 @@
 import csv
 import json
 import sys
+from pathlib import Path
 
 sys.path.insert(0, "src")
 from musicsearch.systems import build_systems  # noqa: E402
@@ -27,11 +30,28 @@ def make_pool():
             rows.append({"query_id": q["id"], "query": q["text"], "doc_id": i,
                          "title": docs[i]["title"], "snippet": docs[i]["text"][:250].replace("\n", " "),
                          "label": ""})
+    fields = ["query_id", "query", "doc_id", "title", "snippet", "label", "reviewed"]
+    old = {}
+    if Path("data/pool.csv").exists():
+        old = {(r["query_id"], r["doc_id"]): r for r in csv.DictReader(open("data/pool.csv"))}
+    new_rows = 0
+    for r in rows:
+        key = (r["query_id"], str(r["doc_id"]))
+        if key in old:
+            r["label"], r["reviewed"] = old[key]["label"], old[key].get("reviewed", "")
+        else:
+            r["reviewed"] = ""
+            new_rows += bool(old)
+    for key, r in old.items():  # keep judged rows that no system currently retrieves
+        if not any(key == (x["query_id"], str(x["doc_id"])) for x in rows):
+            rows.append({k: r.get(k, "") for k in fields})
+    rows.sort(key=lambda r: (r["query_id"], int(r["doc_id"])))
     with open("data/pool.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    print(f"Wrote {len(rows)} rows for {len(queries)} queries to data/pool.csv")
+    print(f"Wrote {len(rows)} rows for {len(queries)} queries to data/pool.csv"
+          + (f" ({new_rows} new unlabeled rows)" if old else ""))
 
 
 def make_qrels():

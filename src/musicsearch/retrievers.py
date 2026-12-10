@@ -99,6 +99,7 @@ class Dense(Retriever):
             for c in chunk_words(text):
                 chunks.append(c)
                 owner.append(i)
+        self.chunks = chunks
         self.owner = np.array(owner)
         self.n_docs = len(doc_texts)
         if cache_path and Path(cache_path).exists():
@@ -110,12 +111,61 @@ class Dense(Retriever):
                 Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
                 np.save(cache_path, self.emb)
 
+    def similar(self, doc_index: int, k: int = 10) -> list[tuple[int, float]]:
+        """Works whose articles are closest in meaning to one work (mean of its chunk embeddings)."""
+        if not hasattr(self, "doc_emb"):
+            sums = np.zeros((self.n_docs, self.emb.shape[1]))
+            np.add.at(sums, self.owner, self.emb)
+            self.doc_emb = sums / np.linalg.norm(sums, axis=1, keepdims=True)
+        sims = self.doc_emb @ self.doc_emb[doc_index]
+        sims[doc_index] = -1.0  # not the work itself
+        top = np.argsort(-sims, kind="stable")[:k]
+        return [(int(i), float(sims[i])) for i in top]
+
+    def best_passage(self, query: str, doc_index: int) -> str:
+        """The passage of one document that is most similar to the query (used to explain a result)."""
+        qv = self.model.encode([self.QUERY_PREFIX + query], normalize_embeddings=True)[0]
+        idx = np.flatnonzero(self.owner == doc_index)
+        return self.chunks[idx[int(np.argmax(self.emb[idx] @ qv))]]
+
     def scores(self, query) -> np.ndarray:
         q = query if isinstance(query, str) else " ".join(query)
         qv = self.model.encode([self.QUERY_PREFIX + q], normalize_embeddings=True)[0]
         sims = self.emb @ qv
         out = np.full(self.n_docs, -1.0)
         np.maximum.at(out, self.owner, sims)
+        return out
+
+
+class Reranker(Retriever):
+    """Reranks the top `depth` results of a base retriever with a cross-encoder. A document's score is
+    its best-matching chunk among its first `max_chunks` chunks (the lead of the article), which keeps
+    this affordable on CPU. Documents below the cutoff keep the base order, after the reranked ones."""
+
+    def __init__(self, base: Retriever, doc_texts: list[str],
+                 model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2", depth: int = 20,
+                 max_chunks: int = 3):
+        from sentence_transformers import CrossEncoder
+
+        self.base, self.depth = base, depth
+        self.chunks = [chunk_words(t)[:max_chunks] for t in doc_texts]
+        self.model = CrossEncoder(model_name, device="cpu")  # CPU: see the note in Dense
+        # float32 on CPU returned NaN scores with this model on macOS (PyTorch 2.x), float64 is correct.
+        self.model.model.double()
+
+    def scores(self, query) -> np.ndarray:
+        q = query if isinstance(query, str) else " ".join(query)
+        base = self.base.scores(query)
+        top = np.argsort(-base, kind="stable")[:self.depth]
+        out = base - base.max() - 1000.0  # everything below the cutoff ranks after the reranked docs
+        pairs = [(q, c) for i in top for c in self.chunks[i]]
+        ce = self.model.predict(pairs, batch_size=32, show_progress_bar=False)
+        assert not np.isnan(ce).any(), "cross-encoder returned NaN scores"
+        pos = 0
+        for i in top:
+            n = len(self.chunks[i])
+            out[i] = float(np.max(ce[pos:pos + n]))
+            pos += n
         return out
 
 

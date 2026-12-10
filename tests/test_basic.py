@@ -2,7 +2,7 @@ import sys
 
 sys.path.insert(0, "src")
 
-from musicsearch.evaluate import average_precision, ndcg_at_k  # noqa: E402
+from musicsearch.evaluate import average_precision, bootstrap_ci, holm_adjust, ndcg_at_k  # noqa: E402
 from musicsearch.expand import PseudoRelevanceFeedback, expand_with_vocab  # noqa: E402
 from musicsearch.retrievers import BM25, QueryLikelihood, RRFHybrid  # noqa: E402
 from musicsearch.text import tokenize  # noqa: E402
@@ -43,3 +43,16 @@ def test_metrics():
     assert average_precision([1, 3], rels) == 1.0
     assert ndcg_at_k([1, 3], rels) == 1.0
     assert ndcg_at_k([0, 2], rels) == 0.0
+
+
+def test_holm_adjust_matches_hand_computation():
+    # sorted p: 0.01, 0.04, 0.03 -> 3*0.01=0.03, max(0.03, 2*0.03)=0.06, max(0.06, 1*0.04)=0.06
+    assert holm_adjust([0.01, 0.04, 0.03]) == [0.03, 0.06, 0.06]
+    assert holm_adjust([0.6, 0.9]) == [1.0, 1.0]
+
+
+def test_bootstrap_ci_brackets_the_mean_and_is_deterministic():
+    per_q = {f"q{i}": {"ndcg@10": v} for i, v in enumerate([0.2, 0.4, 0.6, 0.8, 1.0])}
+    lo, hi = bootstrap_ci(per_q, "ndcg@10", n_boot=2000)
+    assert lo < 0.6 < hi
+    assert (lo, hi) == bootstrap_ci(per_q, "ndcg@10", n_boot=2000)

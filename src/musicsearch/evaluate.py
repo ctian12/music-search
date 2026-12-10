@@ -51,3 +51,25 @@ def paired_ttest(a: dict, b: dict, metric: str = "ap") -> tuple[float, float]:
     y = [b[i][metric] for i in ids]
     res = stats.ttest_rel(x, y)
     return float(res.statistic), float(res.pvalue)
+
+
+def bootstrap_ci(per_query: dict, metric: str, n_boot: int = 10000, alpha: float = 0.05,
+                 seed: int = 0) -> tuple[float, float]:
+    """Percentile bootstrap confidence interval for the mean of a metric, resampling queries."""
+    vals = np.array([m[metric] for m in per_query.values()])
+    rng = np.random.default_rng(seed)
+    means = vals[rng.integers(0, len(vals), size=(n_boot, len(vals)))].mean(axis=1)
+    lo, hi = np.quantile(means, [alpha / 2, 1 - alpha / 2])
+    return float(lo), float(hi)
+
+
+def holm_adjust(pvals: list[float]) -> list[float]:
+    """Holm-Bonferroni adjusted p-values (controls the family-wise error rate), in the input order."""
+    m = len(pvals)
+    order = np.argsort(pvals)
+    adjusted = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (m - rank) * pvals[i])
+        adjusted[i] = min(1.0, running)
+    return adjusted.tolist()

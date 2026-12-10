@@ -1,7 +1,10 @@
-numpy
-scipy
-nltk
-requests
-sentence-transformers
-streamlit
-pytest
+# Tested with Python 3.13 on macOS: numpy 2.5.5, scipy 1.18.1, nltk 3.10.4, requests 2.34.2,
+# sentence-transformers 6.3.0 (torch 2.15.0, transformers 5.26.0), streamlit 1.68.0, pytest 9.2.0.
+# Ranges stop at the next major version so a breaking release cannot silently change results.
+numpy>=1.26,<3
+scipy>=1.11,<2
+nltk>=3.8,<4
+requests>=2.28,<3
+sentence-transformers>=6,<7
+streamlit>=1.30,<2
+pytest>=7,<10
