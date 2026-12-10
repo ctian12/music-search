@@ -29,8 +29,10 @@ python search.py "a brooding piano piece that builds slowly" --method hybrid -k 
 ```
 
 Methods: `bm25`, `ql`, `bm25+vocab`, `bm25+prf`, `dense`, `hybrid`, `hybrid+vocab`, `hybrid+rerank`.
-The first run with a dense method downloads a small embedding model and embeds the whole corpus
-(about 2 minutes on CPU), then caches the embeddings in `data/cache/`; later runs take a few seconds.
+The first run with a dense or hybrid method downloads two small models (an embedding model and, for
+`hybrid+rerank`, a cross-encoder) and embeds the whole corpus. This takes about 3 minutes on CPU. The
+embeddings are cached in `data/cache/`, so later runs take a few seconds (`hybrid+rerank` a few seconds
+more per query).
 
 Web interface (run from the repo root; opens in your browser):
 
@@ -41,8 +43,9 @@ streamlit run app.py
 It has a search box, a method dropdown (default `hybrid`), and example queries. Each result can show the
 passage of its article that best matches your query (chosen by the dense model, so it explains the
 meaning match even when the ranking came from another method). A "More like this" button on each result lists the
-works whose articles are closest in meaning to it (dense embeddings, shown with cosine similarity). The first load takes
-a couple of minutes while the embedding model downloads and the corpus is embedded.
+works whose articles are closest in meaning to it (dense embeddings, shown with cosine similarity). Open the address
+it prints (usually http://localhost:8501). The first load takes about 3 minutes while the models download
+and the corpus is embedded; later loads are quick.
 
 ## Systems
 
