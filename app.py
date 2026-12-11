@@ -17,7 +17,6 @@ EXAMPLES = [
 
 st.set_page_config(page_title="Classical music search", page_icon="🎼")
 
-# Concert-programme look: ivory paper, serif type, burgundy and gold. Falls back to Georgia offline.
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500;700&display=swap');
